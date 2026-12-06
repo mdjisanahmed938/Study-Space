@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudySpace is a simple student planner for tasks, study sessions, and notes.">
+  <title>StudySpace | Your study day, organized</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>StudySpace</span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#tasks">☑ <span>My tasks</span></a>
+      <a class="nav-link" href="#schedule">◷ <span>Study schedule</span></a>
+      <a class="nav-link" href="#notes">▤ <span>Quick notes</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><span>✦ A small reminder</span><p>Take breaks. Progress is better than perfection.</p></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Personal workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar"><div><p class="eyebrow" id="today-label">YOUR WORKSPACE</p><h1>Good to see you <span>👋</span></h1><p class="muted">A little planning goes a long way.</p></div><button class="primary-btn" id="add-task-top">＋ Add a task</button></header>
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon purple">☑</span><p>Tasks completed</p><strong id="completed-count">0</strong><small>This week</small></article>
+      <article class="stat-card"><span class="stat-icon orange">◷</span><p>Tasks left</p><strong id="remaining-count">0</strong><small>Keep going</small></article>
+      <article class="stat-card"><span class="stat-icon green">▤</span><p>Study subjects</p><strong>4</strong><small>In your workspace</small></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel tasks-panel" id="tasks">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div><button class="text-btn" id="clear-done">Clear completed</button></div>
+        <form id="task-form" class="task-form"><input id="task-input" type="text" placeholder="Add a task for today..." maxlength="90" required><select id="task-subject" aria-label="Subject"><option>Math</option><option>Science</option><option>History</option><option>English</option><option>Other</option></select><button class="primary-btn" type="submit">Add</button></form>
+        <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">To do</button><button class="filter" data-filter="done">Completed</button></div>
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty-state" id="empty-state">No tasks here yet. Add one above to get started.</p>
+      </section>
+
+      <section class="panel schedule-panel" id="schedule">
+        <div class="section-heading"><div><p class="eyebrow">MAKE SOME TIME</p><h2>Study plan</h2></div><span class="today-pill">TODAY</span></div>
+        <div class="schedule-list">
+          <div class="schedule-item"><time>09:00</time><span class="timeline-dot purple-dot"></span><div><strong>Math practice</strong><small>Review algebra notes · 45 min</small></div></div>
+          <div class="schedule-item"><time>11:00</time><span class="timeline-dot orange-dot"></span><div><strong>Read history chapter</strong><small>Chapter 4 · 30 min</small></div></div>
+          <div class="schedule-item"><time>14:00</time><span class="timeline-dot green-dot"></span><div><strong>Science revision</strong><small>Flashcards · 40 min</small></div></div>
+        </div>
+        <p class="schedule-note">Your plan is a guide, not a rule. Move things around when you need to.</p>
+      </section>
+      <section class="panel notes-panel" id="notes">
+        <div class="section-heading"><div><p class="eyebrow">DON'T FORGET</p><h2>Quick notes</h2></div><span class="note-icon">✎</span></div>
+        <textarea id="notes-input" placeholder="Write down a thought, a reminder, or something you want to remember..."></textarea>
+        <div class="notes-footer"><span id="save-status">Saved on this device</span><button class="text-btn" id="clear-notes">Clear notes</button></div>
+      </section>
+      <section class="panel subjects-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CLASSES</p><h2>Subjects</h2></div></div>
+        <div class="subject-list">
+          <div class="subject"><span class="subject-symbol math">∑</span><div><strong>Mathematics</strong><small>5 topics</small></div><span class="subject-arrow">›</span></div>
+          <div class="subject"><span class="subject-symbol science">⚗</span><div><strong>Science</strong><small>3 topics</small></div><span class="subject-arrow">›</span></div>
+          <div class="subject"><span class="subject-symbol history">⌂</span><div><strong>History</strong><small>4 topics</small></div><span class="subject-arrow">›</span></div>
+          <div class="subject"><span class="subject-symbol english">Aa</span><div><strong>English</strong><small>2 topics</small></div><span class="subject-arrow">›</span></div>
+        </div>
+      </section>
+    </div>
+    <footer>Made for focused days and fresh starts. <span>StudySpace · Personal study planner</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
